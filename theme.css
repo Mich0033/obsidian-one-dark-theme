@@ -1,0 +1,268 @@
+/* One Dark — palettes et mise en page pour Obsidian. */
+
+:is(.theme-dark, .theme-light) {
+  /* Accent violet #C678DD. Obsidian peut remplacer les valeurs HSL. */
+  --accent-h: 286.336634;
+  --accent-s: 59.763314%;
+  --accent-l: 66.862745%;
+  --color-accent-1: color-mix(in srgb, var(--color-accent) 86%, white);
+  --color-accent-2: color-mix(in srgb, var(--color-accent) 72%, white);
+
+  --background-primary: var(--color-base-00);
+  --background-primary-alt: var(--color-base-20);
+  --background-secondary: var(--color-base-10);
+  --background-modifier-form-field: var(--color-base-10);
+  --background-modifier-border: var(--color-base-30);
+  --background-modifier-border-hover: var(--color-base-40);
+  --background-modifier-border-focus: var(--color-accent);
+  --divider-color: var(--background-secondary);
+  --tab-outline-color: var(--background-secondary);
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --text-faint: var(--color-base-60);
+  --text-on-accent: var(--background-secondary-alt);
+  --text-accent: var(--color-accent);
+  --text-accent-hover: var(--color-accent-1);
+  --text-selection: var(--color-base-30);
+  --highlight-background: color-mix(in srgb, var(--color-yellow) 25%, var(--background-primary));
+  --caret-color: var(--color-accent);
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: var(--color-accent-1);
+  --h4-color: var(--h3-color);
+  --h5-color: var(--h3-color);
+  --h6-color: var(--h3-color);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--link-color);
+  --link-external-color-hover: var(--link-color-hover);
+  --nav-item-color-active: var(--text-accent);
+  --nav-item-background-active: color-mix(in srgb, var(--color-accent) 14%, var(--background-secondary));
+  --blockquote-border-color: var(--color-accent);
+
+  /* Coloration syntaxique commune. */
+  --code-background: var(--background-secondary);
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-faint);
+  --code-function: var(--color-blue);
+  --code-important: var(--color-orange);
+  --code-keyword: var(--color-purple);
+  --code-operator: var(--color-cyan);
+  --code-property: var(--color-red);
+  --code-punctuation: var(--text-muted);
+  --code-string: var(--color-green);
+  --code-tag: var(--color-red);
+  --code-value: var(--color-yellow);
+}
+
+.theme-dark {
+  --color-base-00: #282C34;
+  --color-base-05: #252931;
+  --color-base-10: #21252B;
+  --color-base-20: #30353F;
+  --color-base-25: #353B45;
+  --color-base-30: #3E4451;
+  --color-base-35: #49515F;
+  --color-base-40: #5C6370;
+  --color-base-50: #6D7684;
+  --color-base-60: #9099A8;
+  --color-base-70: #A1AAB9;
+  --color-base-100: #B1B8C5;
+
+  --color-red: #E06C75;
+  --color-orange: #D19A66;
+  --color-yellow: #E5C07B;
+  --color-green: #98C379;
+  --color-cyan: #56B6C2;
+  --color-blue: #61AFEF;
+  --color-purple: #C678DD;
+  --color-pink: #E68991;
+
+  --background-secondary-alt: #1B1F23;
+  --h1-color: #D7DAE0;
+  --h2-color: #D7DAE0;
+  --h3-color: #C2C8D2;
+}
+
+.theme-light {
+  --color-base-00: #F7F1E2;
+  --color-base-05: #F3EBDC;
+  --color-base-10: #EEE6D4;
+  --color-base-20: #F1E9D6;
+  --color-base-25: #EAE1CC;
+  --color-base-30: #DCD1B9;
+  --color-base-35: #D2C6AC;
+  --color-base-40: #B9AD95;
+  --color-base-50: #A4947C;
+  --color-base-60: #716350;
+  --color-base-70: #594E40;
+  --color-base-100: #332A23;
+
+  --color-red: #A53646;
+  --color-orange: #8A481A;
+  --color-yellow: #775713;
+  --color-green: #3D642F;
+  --color-cyan: #1A6570;
+  --color-blue: #245B95;
+  --color-purple: #793D8D;
+  --color-pink: #9C3F68;
+
+  --background-secondary-alt: #FDF8ED;
+  --background-modifier-border-focus: var(--color-purple);
+  --text-on-accent: #291933;
+  --text-accent: var(--color-purple);
+  --text-accent-hover: #572961;
+  --text-selection: color-mix(in srgb, var(--color-accent) 25%, var(--background-primary));
+  --caret-color: var(--color-purple);
+  --h1-color: #28211C;
+  --h2-color: #28211C;
+  --h3-color: #42362B;
+}
+
+/* Titre de la note et code en ligne. */
+:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .inline-title:not([data-level]) {
+  text-align: center;
+  --inline-title-weight: var(--font-medium);
+}
+
+:is(.theme-dark, .theme-light) .markdown-rendered code:not(pre code),
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-inline-code:not(.HyperMD-codeblock *, .cm-hmd-indented-code) {
+  color: var(--color-purple);
+}
+
+/* Même fond que la note dans les volets latéraux. */
+:is(.theme-dark, .theme-light) .workspace-split.mod-sidedock {
+  --background-secondary: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+  --sidebar-tab-container-background: var(--background-primary);
+}
+
+/* Le ruban et sa partie supérieure reprennent le fond de la note. */
+:is(.theme-dark, .theme-light) .workspace-ribbon.mod-primary {
+  --ribbon-background: var(--background-primary);
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+}
+
+/* Barre d’onglets du bureau. Les boutons latéraux restent dans le flux natif. */
+body:is(.theme-dark, .theme-light):not(.is-mobile) .workspace-tabs.mod-top > .workspace-tab-header-container {
+  --tab-container-background: var(--background-primary);
+  --sidebar-tab-container-background: var(--background-primary);
+  --tab-outline-color: var(--background-primary);
+}
+
+body:is(.theme-dark, .theme-light):not(.is-mobile) .mod-root .workspace-tab-header-container > :is(
+  .workspace-tab-header-new-tab,
+  .workspace-tab-header-tab-list
+) {
+  display: none;
+}
+
+/* Retire la barre de titre interne et l’espace réservé à ses boutons. */
+body:is(.theme-dark, .theme-light).is-frameless:not(.is-mobile, .is-popout-modal, .is-popout-window, .starter, .in-progress) {
+  --frame-left-space: 0px;
+  --frame-right-space: 0px;
+  padding-top: 0;
+}
+
+body:is(.theme-dark, .theme-light).is-frameless:not(.is-mobile, .is-popout-modal, .is-popout-window, .starter, .in-progress) > .titlebar {
+  display: none;
+}
+
+/* Onglets des notes. */
+:is(.theme-dark, .theme-light) .mod-root {
+  --tab-divider-color: transparent;
+}
+
+:is(.theme-dark, .theme-light) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  --tab-text-color-focused-active-current: var(--color-purple);
+  color: var(--color-purple);
+}
+
+/* Les commandes de l’Explorateur et du Plan occupent la rangée des onglets. */
+body:is(.theme-dark, .theme-light):not(.is-mobile) :is(
+  .mod-left-split .workspace-tabs:has(> .workspace-tab-header-container .workspace-tab-header.is-active[data-type="file-explorer"]),
+  .mod-right-split .workspace-tabs:has(> .workspace-tab-header-container .workspace-tab-header.is-active[data-type="outline"])
+) {
+  & > .workspace-tab-header-container {
+    height: 0;
+    border-bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    & > .workspace-tab-header-container-inner {
+      display: none;
+    }
+
+    & > .sidebar-toggle-button {
+      pointer-events: auto;
+    }
+  }
+
+  & .workspace-leaf-content:is([data-type="file-explorer"], [data-type="outline"]) > .nav-header {
+    padding-block-start: 0;
+
+    & > .nav-buttons-container {
+      min-height: var(--header-height);
+      align-items: center;
+    }
+  }
+
+  &:has(> .workspace-tab-header-container > .sidebar-toggle-button.mod-left:first-child) .nav-buttons-container {
+    padding-inline-start: var(--size-4-10);
+  }
+
+  &:has(> .workspace-tab-header-container > .sidebar-toggle-button.mod-right) .nav-buttons-container {
+    padding-inline-end: var(--size-4-10);
+  }
+}
+
+/* Volet gauche : commande alignée à gauche et pied de coffre masqué. */
+body:is(.theme-dark, .theme-light):not(.is-mobile) .workspace-split.mod-left-split {
+  --vault-profile-display: none;
+
+  & .workspace-leaf-content[data-type="file-explorer"] > .nav-header > .nav-buttons-container {
+    justify-content: flex-start;
+  }
+}
+
+/* Seule la commande globale de développement et de repli reste visible. */
+body:is(.theme-dark, .theme-light):not(.is-mobile) .mod-left-split .workspace-leaf-content[data-type="file-explorer"] > .nav-header > .nav-buttons-container > .nav-action-button:not(:has(> svg:is(.lucide-chevrons-up-down, .lucide-chevrons-down-up))) {
+  display: none;
+}
+
+/* Masque le sélecteur Lecture / Aperçu en direct / Source dans la barre d’état. */
+:is(.theme-dark, .theme-light) .status-bar .status-bar-item.plugin-editor-status {
+  display: none;
+}
+
+/* Contours du sélecteur rapide et de la palette de commandes. */
+:is(.theme-dark, .theme-light):not(:has(.modal.mod-settings)) .prompt:has(> .prompt-input-container.mod-raised > input.prompt-input:is(
+  [placeholder="Saisir le fichier vers lequel basculer ou créer..."],
+  [placeholder="Find or create a note..."],
+  [placeholder="Sélectionner une commande…"],
+  [placeholder="Select a command..."]
+)) {
+  --prompt-border-width: 0px;
+
+  & > .prompt-input-container > input.prompt-input {
+    border-width: 0;
+  }
+}
+
+/* Contours de la fenêtre des paramètres, intégrée ou détachée. */
+:is(.theme-dark, .theme-light) .modal.mod-settings {
+  --modal-border-width: 0px;
+
+  & .vertical-tab-header {
+    border-inline-end: 0;
+  }
+}
+
+:is(.theme-dark, .theme-light).is-popout-modal:has(> .modal.mod-settings) > .titlebar {
+  border-bottom: 0;
+}
+
+/* Sur les tableaux à bordures fusionnées, « hidden » retire seulement le cadre. */
+:is(.theme-dark, .theme-light) :is(.markdown-rendered, .cm-html-embed) table {
+  border-style: hidden;
+}
